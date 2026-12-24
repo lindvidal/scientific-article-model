@@ -16,6 +16,7 @@ A domain-agnostic, reproducible scientific repository template combining structu
    ```powershell
    python .agents/skills/manuscript_qa/scripts/validate_manuscript.py --strict
    python .agents/skills/q1-article/scripts/manuscript_metrics.py docs/manuscript/sections
+   python .agents/skills/q1-article/scripts/manuscript_metrics.py --slop-check docs/manuscript/sections
    python .agents/skills/update-documentation/scripts/audit_docs_sync.py
    ```
 
@@ -35,7 +36,8 @@ Scientific-Article-Model/
 │   ├── AGENTS.md                          # Notebook bootstrap & agent standard
 │   ├── rules/                             # literature.md, visualization.md, git_workflow.md
 │   └── skills/                            # manuscript_qa, q1-article, elsevier-figures,
-│                                          # scientific_literature_research, commit, update-documentation
+│                                          # scientific_literature_research, scientific-methodology,
+│                                          # scientific-dissemination, commit, update-documentation
 ├── docs/
 │   ├── manuscript/
 │   │   ├── baseline/                      # Frozen Word/PDF baseline exports

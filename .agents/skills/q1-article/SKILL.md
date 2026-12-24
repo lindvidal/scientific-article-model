@@ -13,13 +13,18 @@ description: >-
 Orchestrates the creation, surgical revision, condensation, and submission QA of Q1 scientific manuscripts and figure legends.
 - When generating or refactoring **plots/diagrams in Python**, pair with `elsevier-figures`.
 - When discovering new papers or verifying DOIs, pair with `scientific_literature_research`.
+- When author affiliation, ORCID, cover letters, CRediT, or AI disclosures are needed, pair with `lindemberg-vidal-profile`.
+- When framing research problems, study designs, or falsifiable hypotheses upstream, pair with `scientific-methodology`.
+- When adapting published/accepted findings into Graphical Abstracts, Plain Language Summaries, or outreach, pair with `scientific-dissemination`.
 
 ## Progressive Reference Guides & Helpers (Load Only When Needed)
 
 - **IMRaD rhetorical tone & section requirements:** [section_styles.md](./references/section_styles.md)
+- **Anti-AI-slop & sentence density audit:** [anti_ai_slop.md](./references/anti_ai_slop.md) (`D/F/De/C` density test, LLM-tell catalog, 7-step audit, and AI disclosure ethics)
+- **Human academic writing craft & honest limitations:** [human_academic_writing.md](./references/human_academic_writing.md) (topic-sentence reverse outline, claim-strength calibration table, 3-part limitations)
 - **Surgical condensation workflow:** [condensation_protocol.md](./references/condensation_protocol.md)
 - **Figure caption templates & redundancy pruning:** [caption_patterns.md](./references/caption_patterns.md)
-- **Executable word-count & QA helper:** [manuscript_metrics.py](./scripts/manuscript_metrics.py) (separates pure prose from Markdown tables, equations, captions, and reference blocks; checks caption/abstract/highlight limits)
+- **Executable word-count & QA helper:** [manuscript_metrics.py](./scripts/manuscript_metrics.py) (separates pure prose from Markdown tables, equations, captions, and reference blocks; checks caption/abstract/highlight limits; supports optional `--slop-check` advisory prose diagnostics)
 - **Journal-specific profiles:**
   - *Journal of Hydrology* (Elsevier): [journal_of_hydrology.md](./references/journals/journal_of_hydrology.md) (`5,000–10,000` words, target `~8,000`; Abstract $\le 250$ words; `3–5` Highlights $\le 85$ chars; `1–7` Keywords)
   - *Atmospheric Research* (Elsevier): [atmospheric_research.md](./references/journals/atmospheric_research.md) (`6,000–10,000` words, target `~8,000`; Abstract $\le 250$ words; `3–5` Highlights $\le 85$ chars; max `6` Keywords)
@@ -42,9 +47,10 @@ Orchestrates the creation, surgical revision, condensation, and submission QA of
 
 ### Step 3: Surgical Drafting, Condensation & Reference Parity
 - Read [section_styles.md](./references/section_styles.md) for rhetorical structure, or [condensation_protocol.md](./references/condensation_protocol.md) when shortening a manuscript to meet journal limits (running [manuscript_metrics.py](./scripts/manuscript_metrics.py) before and after).
+- Audit prose drafts with [anti_ai_slop.md](./references/anti_ai_slop.md), [human_academic_writing.md](./references/human_academic_writing.md), and `manuscript_metrics.py --slop-check` to eliminate hollow filler, match verb strength to evidence, and state limitations in 3 parts without euphemism.
 - Apply **surgical edits** that preserve the author's phrasing and voice wherever sound; define domain acronyms once on first appearance and use the abbreviation thereafter.
 - Avoid repeating full table matrices verbatim in prose; interpret patterns, deltas, and physical/algorithmic mechanisms concisely.
-- **Standalone Section Reference Parity:** When the workspace stores standalone section files (`ms_*.md` and/or `*_HIGHLIGHTED.md`), end every file with `---` followed by `### References Cited in Section X (Verified with DOIs)` in alphabetical APA 7th style with verified DOIs/URLs, maintaining strict 1-to-1 parity with in-text citations. Run any workspace QA validator (e.g., `manuscript_qa`) before finishing.
+- **Standalone Section Reference Parity:** When the workspace stores standalone section files (`ms_*.md` and/or `*_HIGHLIGHTED.md`), end every file with `---` followed by `### References Cited in Section X (Verified with DOIs)` in alphabetical APA 7th style with verified DOIs/URLs, maintaining strict 1-to-1 parity with in-text citations. Run any workspace QA validator (e.g., `brainmli_manuscript_qa`) before finishing.
 
 ### Step 4: Plan Approval for Substantive Revisions
 - For multi-section edits, major condensation passes, structural rewrites, or script additions, present a plan and wait for user approval before overwriting manuscript files.

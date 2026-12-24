@@ -559,7 +559,7 @@
       </p>
       <div class="pill-row">
         <span class="pill">7 Interactive Modules</span>
-        <span class="pill">6 Bundled Skills</span>
+        <span class="pill">8 Bundled Skills</span>
         <span class="pill">Elsevier &amp; APA 7th QA</span>
         <span class="pill">Zero-Hallucination Citations</span>
       </div>
@@ -617,6 +617,10 @@
           <text x="751" y="80" font-size="10.5" fill="currentColor">/commit v0001</text>
         </g>
       </svg>
+
+      <div class="callout">
+        <strong>Upstream Design Gate (<code>scientific-methodology</code>):</strong> Before running experiments or writing chapters, audit your research question against the 8-question project diagnostic and Popperian falsifiability checks in <code>.agents/skills/scientific-methodology/</code>.
+      </div>
     </section>
 
     <!-- MODULE 2 -->
@@ -629,7 +633,7 @@
         <div class="tree-list" id="treeList">
           <button class="tree-item active" data-key="gemini">GEMINI.md</button>
           <button class="tree-item" data-key="rules">.agents/rules/ (literature, visualization, git)</button>
-          <button class="tree-item" data-key="skills">.agents/skills/ (6 QA &amp; authoring skills)</button>
+          <button class="tree-item" data-key="skills">.agents/skills/ (8 QA, methodology &amp; authoring skills)</button>
           <button class="tree-item" data-key="sections">docs/manuscript/sections/ms_*.md</button>
           <button class="tree-item" data-key="highlighted">docs/manuscript/sections/highlighted/</button>
           <button class="tree-item" data-key="refs">docs/references/master_literature_review.txt</button>
@@ -683,13 +687,17 @@
       </div>
       <div class="diff-panel" id="diffPanel"></div>
 
+      <h4>Anti-AI-Slop Density Audit (<code>D/F/De/C</code>), Honest Limitations &amp; AI Disclosure</h4>
+      <p>Every body sentence in <code>q1-article</code> should carry <strong>Data (D)</strong>, a verified <strong>Source (F)</strong>, a <strong>Decision (De)</strong>, or a <strong>Consequence (C)</strong>, with verbs calibrated to study design and 3-part honest limitations. Because automated GPT detectors show up to 61.3% false-positive rates on non-native English writers (Liang et al., 2023) alongside rising LLM-phrase frequency (Kobak et al., 2025), focus on verifiable prose and transparent AI disclosure rather than detector evasion.</p>
+
       <div class="prompt-box">
         <div class="prompt-header">
-          <span>QA Gate &bull; Run Strict Manuscript Validator</span>
-          <button class="copy-btn" data-copy="python .agents/skills/manuscript_qa/scripts/validate_manuscript.py --strict&#10;python .agents/skills/q1-article/scripts/manuscript_metrics.py docs/manuscript/sections">Copy</button>
+          <span>QA Gate &bull; Run Strict Manuscript &amp; Slop Validator</span>
+          <button class="copy-btn" data-copy="python .agents/skills/manuscript_qa/scripts/validate_manuscript.py --strict&#10;python .agents/skills/q1-article/scripts/manuscript_metrics.py docs/manuscript/sections&#10;python .agents/skills/q1-article/scripts/manuscript_metrics.py --slop-check docs/manuscript/sections">Copy</button>
         </div>
         <pre>python .agents/skills/manuscript_qa/scripts/validate_manuscript.py --strict
-python .agents/skills/q1-article/scripts/manuscript_metrics.py docs/manuscript/sections</pre>
+python .agents/skills/q1-article/scripts/manuscript_metrics.py docs/manuscript/sections
+python .agents/skills/q1-article/scripts/manuscript_metrics.py --slop-check docs/manuscript/sections</pre>
       </div>
     </section>
 
@@ -766,13 +774,21 @@ python .agents/skills/q1-article/scripts/manuscript_metrics.py docs/manuscript/s
         <pre>Use q1-article and manuscript_qa on docs/manuscript/sections/ms_3_Results_and_Discussion.md: cut narrative table repetition by 20%, keep every exact statistic, maintain 1-to-1 verified DOI references, update highlighted/ms_3_Results_and_Discussion_HIGHLIGHTED.md, and pass validate_manuscript.py --strict.</pre>
       </div>
 
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>Prompt 3 &bull; Draft a Distortion-Free Plain Language Summary &amp; Post (<code>scientific-dissemination</code>)</span>
+          <button class="copy-btn" data-copy="Using scientific-dissemination and verified numbers from docs/manuscript/sections/, draft a 150-word Plain Language Summary and a 4-sentence LinkedIn post anchored on the primary DOI, putting method/task before the result and preserving the main study limitation without extrapolating causality.">Copy</button>
+        </div>
+        <pre>Using scientific-dissemination and verified numbers from docs/manuscript/sections/, draft a 150-word Plain Language Summary and a 4-sentence LinkedIn post anchored on the primary DOI, putting method/task before the result and preserving the main study limitation without extrapolating causality.</pre>
+      </div>
+
       <div class="checklist-header" style="margin-top:1.5rem;">
         <div>
           <h4 style="margin:0;">Interactive Pre-Submission Readiness Checklist</h4>
           <span style="font-size:0.82rem;color:var(--text-muted);">Saved automatically in your browser</span>
         </div>
         <div style="display:flex;align-items:center;gap:0.6rem;">
-          <span class="score-badge" id="scoreBadge">0 / 7 Complete (0%)</span>
+          <span class="score-badge" id="scoreBadge">0 / 8 Complete (0%)</span>
           <button class="btn" id="resetChecklist" type="button">Reset</button>
         </div>
       </div>
@@ -785,6 +801,7 @@ python .agents/skills/q1-article/scripts/manuscript_metrics.py docs/manuscript/s
         <li><label><input type="checkbox" data-id="c5"><span><strong>5. Elsevier Figure Audit Passed:</strong> <code>audit_figures.py --strict</code> confirms 90/140/190 mm widths, 600 DPI RGB LZW TIFF, and vector PDF without Type 3 fonts.</span></label></li>
         <li><label><input type="checkbox" data-id="c6"><span><strong>6. Visual Inspection Done:</strong> Every rendered figure inspected visually for clipped tick labels, external legends, and readable 8-9 pt typography.</span></label></li>
         <li><label><input type="checkbox" data-id="c7"><span><strong>7. Documentation &amp; Telemetry Synced:</strong> <code>audit_docs_sync.py --compile-nbs</code> passed and sequential <code>/commit</code> telemetry is updated.</span></label></li>
+        <li><label><input type="checkbox" data-id="c8"><span><strong>8. Anti-AI-Slop &amp; Ethical AI Disclosure Audited:</strong> <code>manuscript_metrics.py --slop-check</code> reviewed, 3-part honest limitations included, and AI assistance declared accurately per journal policy.</span></label></li>
       </ul>
     </section>
   </main>
@@ -832,8 +849,8 @@ python .agents/skills/q1-article/scripts/manuscript_metrics.py docs/manuscript/s
           desc: "Three focused markdown policies: literature.md (live DOI verification, Q1 priority, APA sorting), visualization.md (90/140/190 mm Elsevier widths, no global titles, 600 DPI RGB LZW TIFF), and git_workflow.md (sequential v0001 verbose commits + telemetry)."
         },
         skills: {
-          title: ".agents/skills/ — 6 Deterministic Skills + Python QA",
-          desc: "Bundles manuscript_qa (validate_manuscript.py), q1-article (manuscript_metrics.py), elsevier-figures (audit_figures.py), scientific_literature_research (verify_doi.py), commit (sync_telemetry.py), and update-documentation (audit_docs_sync.py)."
+          title: ".agents/skills/ — 8 Deterministic Skills + Python QA",
+          desc: "Bundles manuscript_qa (validate_manuscript.py), q1-article (manuscript_metrics.py --slop-check, anti_ai_slop.md, human_academic_writing.md), elsevier-figures (audit_figures.py), scientific_literature_research (verify_doi.py), scientific-methodology, scientific-dissemination, commit (sync_telemetry.py), and update-documentation (audit_docs_sync.py)."
         },
         sections: {
           title: "docs/manuscript/sections/ms_*.md — Canonical Manuscript",

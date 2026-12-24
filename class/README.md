@@ -38,6 +38,9 @@ flowchart LR
     D --> E["5. Release<br/>/commit v0001 + telemetry"]
 ```
 
+> [!TIP]
+> **Upstream Design Gate (`scientific-methodology`):** Before writing pipeline code or fitting baselines, run your research question through the 8-question project diagnostic (`Gil`, `Creswell`, `Popper`) in `.agents/skills/scientific-methodology/` to verify problem boundaries, study design fit, and falsifiable refutation criteria.
+
 ---
 
 ## Module 2 — Repository Architecture & Reproducibility
@@ -62,12 +65,14 @@ Three focused policy files:
 </details>
 
 <details>
-<summary><strong>3. <code>.agents/skills/</code> — 6 Deterministic Skills &amp; Python QA Scripts</strong></summary>
+<summary><strong>3. <code>.agents/skills/</code> — 8 Deterministic Skills &amp; Python QA Scripts</strong></summary>
 
 - `manuscript_qa`: [validate_manuscript.py](../.agents/skills/manuscript_qa/scripts/validate_manuscript.py) (links, sequential captions, citations, punctuation hygiene, Word-diff parity, 1-to-1 reference checks).
-- `q1-article`: [manuscript_metrics.py](../.agents/skills/q1-article/scripts/manuscript_metrics.py) (pure prose vs. table word counts, abstract <= 250 words, highlights <= 85 chars, captions <= 45 words).
+- `q1-article`: [manuscript_metrics.py](../.agents/skills/q1-article/scripts/manuscript_metrics.py) (pure prose vs. table word counts, abstract <= 250 words, highlights <= 85 chars, captions <= 45 words, optional `--slop-check`, plus `anti_ai_slop.md` & `human_academic_writing.md`).
 - `elsevier-figures`: [audit_figures.py](../.agents/skills/elsevier-figures/scripts/audit_figures.py) (column width mm, DPI, RGB mode, LZW TIFF, PDF Type 3 bitmap font scan).
 - `scientific_literature_research`: [verify_doi.py](../.agents/skills/scientific_literature_research/scripts/verify_doi.py) (Crossref API DOI verification -> APA 7th).
+- `scientific-methodology`: [SKILL.md](../.agents/skills/scientific-methodology/SKILL.md) (10-mode English methodology advisor, 8-question diagnostics, 14 classic frameworks, and structured coaching prompts).
+- `scientific-dissemination`: [SKILL.md](../.agents/skills/scientific-dissemination/SKILL.md) (Graphical Abstracts, Plain Language Summaries, press releases, and social summaries anchored on verified DOIs and honest caveats).
 - `commit`: [sync_telemetry.py](../.agents/skills/commit/scripts/sync_telemetry.py).
 - `update-documentation`: [audit_docs_sync.py](../.agents/skills/update-documentation/scripts/audit_docs_sync.py).
 
@@ -154,11 +159,16 @@ Inside `highlighted/*_HIGHLIGHTED.md`, the exact same change is rendered with re
 
 </details>
 
-**Run Automated Manuscript & Word-Count QA:**
+### Anti-AI-Slop Density Audit (`D/F/De/C`), Honest Limitations & AI Disclosure
+
+Every body sentence in `q1-article` must carry **Data (`D`)**, a verified **Source (`F`)**, a **Methodological Decision (`De`)**, or a **Consequence (`C`)** (`anti_ai_slop.md`), with verb strength calibrated to study design (`human_academic_writing.md`) and limitations stated in 3 parts (boundary, inferential restriction, mitigation). Automated detectors exhibit documented L2 bias—up to 61.3% false positives on non-native English writers (`Liang et al., 2023`, *Patterns*) alongside rising aggregate LLM vocabulary cues (`Kobak et al., 2025`, *Science Advances*)—so optimize for **dense, verifiable prose and transparent AI disclosure** rather than detector scores.
+
+**Run Automated Manuscript, Word-Count & AI-Slop QA:**
 
 ```powershell
 python .agents/skills/manuscript_qa/scripts/validate_manuscript.py --strict
 python .agents/skills/q1-article/scripts/manuscript_metrics.py docs/manuscript/sections
+python .agents/skills/q1-article/scripts/manuscript_metrics.py --slop-check docs/manuscript/sections
 ```
 
 ---
@@ -211,6 +221,12 @@ Keep code, notebooks, packages, and manuscript artifacts synchronized at every m
 Use q1-article and manuscript_qa on docs/manuscript/sections/ms_3_Results_and_Discussion.md: cut narrative table repetition by 20%, keep every exact statistic, maintain 1-to-1 verified DOI references, update highlighted/ms_3_Results_and_Discussion_HIGHLIGHTED.md, and pass validate_manuscript.py --strict.
 ```
 
+### Starter Prompt 3 — Draft a Distortion-Free Plain Language Summary & Post (`scientific-dissemination`)
+
+```text
+Using scientific-dissemination and verified numbers from docs/manuscript/sections/, draft a 150-word Plain Language Summary and a 4-sentence LinkedIn post anchored on the primary DOI, putting method/task before the result and preserving the main study limitation without extrapolating causality.
+```
+
 ### Pre-Submission Readiness Checklist
 
 - [ ] **1. Zero Data Leakage:** Preprocessing, scaling, and Optuna/CV tuning ran strictly on development partitions; test set evaluated once.
@@ -220,6 +236,7 @@ Use q1-article and manuscript_qa on docs/manuscript/sections/ms_3_Results_and_Di
 - [ ] **5. Elsevier Figure Audit Passed:** `audit_figures.py --strict` confirms 90/140/190 mm widths, 600 DPI RGB LZW TIFF, and vector PDF without Type 3 fonts.
 - [ ] **6. Visual Inspection Done:** Every rendered figure inspected visually for clipped tick labels, external legends, and readable 8-9 pt typography.
 - [ ] **7. Documentation & Telemetry Synced:** `audit_docs_sync.py --compile-nbs` passed and sequential `/commit` telemetry is updated.
+- [ ] **8. Anti-AI-Slop & Ethical AI Disclosure Audited:** `manuscript_metrics.py --slop-check` reviewed, 3-part honest limitations included, and AI assistance declared accurately per journal policy.
 
 > [!TIP]
 > **Want to host the standalone interactive HTML version live on GitHub?** Once you initialize Git and push to GitHub, open **Settings &rarr; Pages**, select **Deploy from a branch** (`main` / `root`), and visit `https://<username>.github.io/<repo>/class/index.html`.
