@@ -1,9 +1,19 @@
 ---
 name: visual-identity
-description: Defines the primary and secondary color palette, typography (Geist + Fraunces + Geist Mono), and Light/Dark mode design tokens for HTML documentation and PowerPoint (.pptx) presentations. Use whenever generating HTML docs, dashboards, or PPTX slide decks.
+description: "Defines the colour palette, typography (Geist, Fraunces, Geist Mono) and light and dark design tokens for HTML documentation and PowerPoint decks. Use when generating HTML pages, dashboards or .pptx presentations."
 ---
 
-# Visual Identity & Design System
+# Visual Identity and Design System (`visual-identity`)
+
+## When to Use
+
+- Generate HTML documentation, dashboards or pages.
+- Create or restyle a `.pptx` presentation.
+
+## Requirements
+
+- Python package for slides: `python-pptx`.
+- `tokens.css` loads the fonts from Google Fonts. For offline pages, remove the `@import` line and rely on the fallback fonts.
 
 ## 1. Aesthetic Direction
 **Editorial Científico & Tecnológico**: Combines the rigor and clarity of modern technical documentation (`Geist`) with the warmth and editorial authority of high-contrast serif highlights (`Fraunces`), anchored by a deep slate/navy primary palette and warm terracotta/amber secondary accents.
@@ -50,5 +60,10 @@ description: Defines the primary and secondary color palette, typography (Geist 
 - Maintain WCAG AA contrast ($\ge 4.5:1$ for body text, $\ge 3:1$ for large display text).
 
 ## 4. Assets
-- **HTML/CSS**: Import [tokens.css](file:///C:/Users/linde/.gemini/config/skills/visual-identity/assets/tokens.css) for ready-to-use CSS variables and Google Fonts imports.
-- **PowerPoint (`python-pptx`)**: Import [pptx_theme.py](file:///C:/Users/linde/.gemini/config/skills/visual-identity/assets/pptx_theme.py) for `RGBColor` constants and font helpers.
+- **HTML/CSS**: Import [tokens.css](./assets/tokens.css) for ready-to-use CSS variables and Google Fonts imports.
+- **PowerPoint (`python-pptx`)**: Import [pptx_theme.py](./assets/pptx_theme.py) for `RGBColor` constants and font helpers.
+
+## Related Skills
+
+- `scientific-dissemination`: content for outreach pages and slides.
+- `elsevier-figures`: journal figures follow Elsevier rules, not this palette.

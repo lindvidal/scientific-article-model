@@ -14,7 +14,7 @@ A domain-agnostic, reproducible scientific repository template combining structu
 3. **Open the AI Scientific Production Class:** Read [class/README.md](class/README.md) natively on GitHub, or open [class/index.html](class/index.html) in any browser for offline/GitHub Pages mode.
 4. **Run the QA Suite:**
    ```powershell
-   python .agents/skills/manuscript_qa/scripts/validate_manuscript.py --strict
+   python .agents/skills/manuscript-qa/scripts/validate_manuscript.py --strict
    python .agents/skills/q1-article/scripts/manuscript_metrics.py docs/manuscript/sections
    python .agents/skills/q1-article/scripts/manuscript_metrics.py --slop-check docs/manuscript/sections
    python .agents/skills/update-documentation/scripts/audit_docs_sync.py
@@ -35,9 +35,8 @@ Scientific-Article-Model/
 ├── .agents/
 │   ├── AGENTS.md                          # Notebook bootstrap & agent standard
 │   ├── rules/                             # literature.md, visualization.md, git_workflow.md
-│   └── skills/                            # manuscript_qa, q1-article, elsevier-figures,
-│                                          # scientific_literature_research, scientific-methodology,
-│                                          # scientific-dissemination, commit, update-documentation
+│   └── skills/                            # 14 shared skills: commit, manuscript-qa, q1-article,
+│                                          # elsevier-figures, scientific-literature-research, ...
 ├── docs/
 │   ├── manuscript/
 │   │   ├── baseline/                      # Frozen Word/PDF baseline exports

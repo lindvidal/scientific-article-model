@@ -25,7 +25,7 @@ Using AI agents inside a blank chat window produces hallucinated DOIs, inconsist
 | :--- | :--- | :--- |
 | **Citations** | Invents plausible DOIs or blends author years from memory | Verifies every DOI live via Crossref API (`verify_doi.py`) before drafting |
 | **Statistics & Splits** | Risks leaking held-out test metrics into tuning or prose | `GEMINI.md` locks strict `train` / `validation` / `test` separation |
-| **Manuscript Prose** | Repeats table matrices verbatim; drifts across turns | `q1-article` & `manuscript_qa` enforce concise IMRaD prose + Word parity |
+| **Manuscript Prose** | Repeats table matrices verbatim; drifts across turns | `q1-article` & `manuscript-qa` enforce concise IMRaD prose + Word parity |
 | **Publication Figures** | Arbitrary sizes, embedded global titles, low-DPI PNGs | `elsevier-figures` + `audit_figures.py` verify 90/140/190 mm & 600 DPI TIFF |
 
 ### End-to-End Scientific Production Pipeline
@@ -65,16 +65,17 @@ Three focused policy files:
 </details>
 
 <details>
-<summary><strong>3. <code>.agents/skills/</code> — 8 Deterministic Skills &amp; Python QA Scripts</strong></summary>
+<summary><strong>3. <code>.agents/skills/</code> — 14 Skills &amp; Python QA Scripts</strong></summary>
 
-- `manuscript_qa`: [validate_manuscript.py](../.agents/skills/manuscript_qa/scripts/validate_manuscript.py) (links, sequential captions, citations, punctuation hygiene, Word-diff parity, 1-to-1 reference checks).
+- `manuscript-qa`: [validate_manuscript.py](../.agents/skills/manuscript-qa/scripts/validate_manuscript.py) (links, sequential captions, citations, punctuation hygiene, Word-diff parity, 1-to-1 reference checks).
 - `q1-article`: [manuscript_metrics.py](../.agents/skills/q1-article/scripts/manuscript_metrics.py) (pure prose vs. table word counts, abstract <= 250 words, highlights <= 85 chars, captions <= 45 words, optional `--slop-check`, plus `anti_ai_slop.md` & `human_academic_writing.md`).
 - `elsevier-figures`: [audit_figures.py](../.agents/skills/elsevier-figures/scripts/audit_figures.py) (column width mm, DPI, RGB mode, LZW TIFF, PDF Type 3 bitmap font scan).
-- `scientific_literature_research`: [verify_doi.py](../.agents/skills/scientific_literature_research/scripts/verify_doi.py) (Crossref API DOI verification -> APA 7th).
+- `scientific-literature-research`: [verify_doi.py](../.agents/skills/scientific-literature-research/scripts/verify_doi.py) (Crossref API DOI verification -> APA 7th).
 - `scientific-methodology`: [SKILL.md](../.agents/skills/scientific-methodology/SKILL.md) (10-mode English methodology advisor, 8-question diagnostics, 14 classic frameworks, and structured coaching prompts).
 - `scientific-dissemination`: [SKILL.md](../.agents/skills/scientific-dissemination/SKILL.md) (Graphical Abstracts, Plain Language Summaries, press releases, and social summaries anchored on verified DOIs and honest caveats).
 - `commit`: [sync_telemetry.py](../.agents/skills/commit/scripts/sync_telemetry.py).
 - `update-documentation`: [audit_docs_sync.py](../.agents/skills/update-documentation/scripts/audit_docs_sync.py).
+- `docx`, `pdf`, `markitdown-doc-converter`, `peer-review`, `statistical-ml-audit`, `visual-identity`: documents, mock review, model comparison and styling.
 
 </details>
 
@@ -118,13 +119,13 @@ LLMs frequently blend author lists, publication years, and DOIs when generating 
 **Verify a single DOI or search Crossref from the terminal:**
 
 ```powershell
-python .agents/skills/scientific_literature_research/scripts/verify_doi.py --doi 10.1016/j.jhydrol.2009.08.003
+python .agents/skills/scientific-literature-research/scripts/verify_doi.py 10.1016/j.jhydrol.2009.08.003
 ```
 
 **Copyable Prompt Recipe — Q1 Literature Discovery:**
 
 ```text
-Using scientific_literature_research, find 4 peer-reviewed Q1 journal articles (last 5 years) comparing tree ensembles against spatial baselines for sparse environmental networks. Verify every DOI via verify_doi.py, exclude technical reports and preprints, format in APA 7th, and append them to docs/references/master_literature_review.txt.
+Using scientific-literature-research, find 4 peer-reviewed Q1 journal articles (last 5 years) comparing tree ensembles against spatial baselines for sparse environmental networks. Verify every DOI via verify_doi.py, exclude technical reports and preprints, format in APA 7th, and append them to docs/references/master_literature_review.txt.
 ```
 
 ---
@@ -166,7 +167,7 @@ Every body sentence in `q1-article` must carry **Data (`D`)**, a verified **Sour
 **Run Automated Manuscript, Word-Count & AI-Slop QA:**
 
 ```powershell
-python .agents/skills/manuscript_qa/scripts/validate_manuscript.py --strict
+python .agents/skills/manuscript-qa/scripts/validate_manuscript.py --strict
 python .agents/skills/q1-article/scripts/manuscript_metrics.py docs/manuscript/sections
 python .agents/skills/q1-article/scripts/manuscript_metrics.py --slop-check docs/manuscript/sections
 ```
@@ -218,7 +219,7 @@ Keep code, notebooks, packages, and manuscript artifacts synchronized at every m
 ### Starter Prompt 2 — Condense a Manuscript Section & Sync Word Diffs
 
 ```text
-Use q1-article and manuscript_qa on docs/manuscript/sections/ms_3_Results_and_Discussion.md: cut narrative table repetition by 20%, keep every exact statistic, maintain 1-to-1 verified DOI references, update highlighted/ms_3_Results_and_Discussion_HIGHLIGHTED.md, and pass validate_manuscript.py --strict.
+Use q1-article and manuscript-qa on docs/manuscript/sections/ms_3_Results_and_Discussion.md: cut narrative table repetition by 20%, keep every exact statistic, maintain 1-to-1 verified DOI references, update highlighted/ms_3_Results_and_Discussion_HIGHLIGHTED.md, and pass validate_manuscript.py --strict.
 ```
 
 ### Starter Prompt 3 — Draft a Distortion-Free Plain Language Summary & Post (`scientific-dissemination`)

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -54,6 +55,20 @@ def check_requirements_parity(project_root: Path) -> tuple[list[str], str]:
     return errors, "OK      requirements.txt and README.md dependency blocks match."
 
 
+def check_code_inventory(project_root: Path) -> tuple[list[str], str]:
+    """Verify active scripts/*.py, src/*/utils/*.py, and tests/test_*.py appear in README.md."""
+    readme_path = project_root / "README.md"
+    if not readme_path.exists():
+        return [], "SKIP    README.md not present."
+    readme_text = readme_path.read_text(encoding="utf-8")
+    errors: list[str] = []
+    for pattern in ("scripts/*.py", "src/*/utils/*.py", "tests/test_*.py"):
+        for path in sorted(project_root.glob(pattern)):
+            if path.name != "__init__.py" and path.name not in readme_text:
+                errors.append(f"Undocumented file in README.md: {path.relative_to(project_root).as_posix()}")
+    return errors, "OK      All active scripts, utils modules, and tests are documented in README.md."
+
+
 def check_notebook_inventory(project_root: Path) -> tuple[list[str], str]:
     """Verify active notebooks/*.ipynb have corresponding summaries and README listings when present."""
     nb_dir = project_root / "notebooks"
@@ -90,7 +105,7 @@ def run_compile_nbs(project_root: Path) -> int:
         [sys.executable, str(script)],
         cwd=project_root,
         capture_output=True,
-        text=True,
+        text=True, encoding="utf-8", errors="replace",
     )
     print(res.stdout.strip())
     if res.returncode != 0:
@@ -98,22 +113,27 @@ def run_compile_nbs(project_root: Path) -> int:
     return res.returncode
 
 
-def sync_manuscript_docx(project_root: Path) -> int:
+def sync_manuscript_docx(project_root: Path, check_only: bool = False) -> int:
     """Rebuild submission Word (.docx) files when any canonical ms_*.md is newer than the compiled .docx."""
     builder = project_root / "scripts" / "build_manuscript_docx.py"
-    clean_dir = project_root / "docs" / "manuscript" / "sections" / "clean"
-    out_docx = project_root / "docs" / "manuscript" / "submission" / "Manuscript_1_DR_Lindemberg.docx"
-    if not builder.exists() or not clean_dir.exists():
+    sections = project_root / "docs" / "manuscript" / "sections"
+    if not builder.exists() or not sections.exists():
         return 0
-    md_files = list(clean_dir.glob("ms_*.md"))
+    md_files = list((sections / "clean").glob("ms_*.md")) or list(sections.glob("ms_*.md"))
+    built = list((project_root / "docs" / "manuscript" / "submission").glob("*.docx"))
+    main_docx = [p for p in built if p.name.startswith("Manuscript")] or built
+    fig_files = list((project_root / "outputs" / "figures").glob("*/*.png")) if (project_root / "outputs" / "figures").exists() else []
     if not md_files:
         return 0
-    latest_md = max(p.stat().st_mtime for p in md_files)
-    if out_docx.exists() and out_docx.stat().st_mtime >= latest_md:
-        print("OK      Submission Word (.docx) files are up to date with ms_*.md.")
+    latest_src = max(p.stat().st_mtime for p in (*md_files, *fig_files))
+    if main_docx and max(p.stat().st_mtime for p in main_docx) >= latest_src:
+        print("OK      Submission Word (.docx) files are up to date with ms_*.md and figures.")
         return 0
+    if check_only:
+        print("ERROR   Submission Word (.docx) files are older than ms_*.md or the figures.")
+        return 1
     print("── Rebuilding Submission Word (.docx) Files ──")
-    res = subprocess.run([sys.executable, str(builder)], cwd=project_root, capture_output=True, text=True)
+    res = subprocess.run([sys.executable, str(builder)], cwd=project_root, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if res.stdout.strip():
         print(res.stdout.strip())
     if res.returncode != 0:
@@ -121,30 +141,58 @@ def sync_manuscript_docx(project_root: Path) -> int:
     return res.returncode
 
 
-def run_manuscript_qa(project_root: Path) -> int:
+def run_manuscript_qa(project_root: Path, check_only: bool = False) -> int:
     """Execute any local .agents/skills/*/scripts/validate_manuscript.py --strict if present."""
     validators = sorted(
         (project_root / ".agents" / "skills").glob("*/scripts/validate_manuscript.py")
     ) if (project_root / ".agents" / "skills").exists() else []
 
     if not validators:
-        print("SKIP    No local validate_manuscript.py configured in .agents/skills/.")
+        print("SKIP    No validate_manuscript.py in .agents/skills/ of this repository.")
+        if (project_root / "docs" / "manuscript" / "sections").exists():
+            print("        To check the manuscript anyway, run the manuscript-qa skill validator.")
         return 0
 
+    strict = ["--strict"] if (project_root / ".agents" / "rules" / "manuscript.json").exists() else []
     rc = 0
     for script in validators:
         res = subprocess.run(
-            [sys.executable, str(script), "--strict"],
+            [sys.executable, str(script), *strict],
             cwd=project_root,
             capture_output=True,
-            text=True,
+            text=True, encoding="utf-8", errors="replace",
         )
         print(res.stdout.strip())
         if res.returncode != 0:
             print(res.stderr.strip(), file=sys.stderr)
             rc = res.returncode
     if rc == 0:
-        rc = sync_manuscript_docx(project_root)
+        rc = sync_manuscript_docx(project_root, check_only)
+    fig_dirs = [
+        d for d in ("outputs/figures/manuscript", "outputs/figures/supplementary") if any(f.suffix.lower() in {".tif", ".tiff", ".pdf", ".png"} for f in (project_root / d).glob("**/*"))
+    ]
+    candidates = (
+        project_root / ".agents" / "skills" / "elsevier-figures" / "scripts" / "audit_figures.py",
+        Path(__file__).resolve().parents[2] / "elsevier-figures" / "scripts" / "audit_figures.py",
+    )
+    fig_auditor = next((c for c in candidates if c.exists()), None)
+    if rc == 0 and fig_auditor and fig_dirs:
+        res_f = subprocess.run(
+            [
+                sys.executable,
+                str(fig_auditor),
+                *fig_dirs,
+            ],
+            cwd=project_root,
+            capture_output=True,
+            text=True, encoding="utf-8", errors="replace",
+        )
+        if res_f.returncode != 0:
+            print(res_f.stdout.strip())
+            print(res_f.stderr.strip(), file=sys.stderr)
+            rc = res_f.returncode
+        else:
+            print("OK      Elsevier figure audit passed (0 warnings).")
     return rc
 
 
@@ -156,17 +204,26 @@ def main() -> int:
         help="Recompile notebook code cells via scripts/compile_nbs.py when present.",
     )
     parser.add_argument(
+        "--check-only",
+        action="store_true",
+        help="Report problems without writing anything (no notebook compilation, no .docx rebuild).",
+    )
+    parser.add_argument(
         "--project-root",
         type=Path,
         default=None,
         help="Explicit repository root path (defaults to auto-detecting from CWD).",
     )
     args = parser.parse_args()
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    os.environ["PYTHONIOENCODING"] = "utf-8"  # child scripts print the same characters
 
     project_root = find_project_root(args.project_root)
     all_errors: list[str] = []
 
-    if args.compile_nbs:
+    if args.compile_nbs and not args.check_only:
         print("── Compiling Notebook Sources ──")
         if run_compile_nbs(project_root) != 0:
             all_errors.append("compile_nbs.py failed")
@@ -189,8 +246,20 @@ def main() -> int:
     else:
         print(nb_msg)
 
+    print("── Checking Code & Test Inventory ──")
+    code_errors, code_msg = check_code_inventory(project_root)
+    if code_errors:
+        # Enforced only where the project opted in with its own documentation rules.
+        enforced = (project_root / ".agents" / "rules" / "documentation.md").exists()
+        if enforced:
+            all_errors.extend(code_errors)
+        for err in code_errors:
+            print(f"{'ERROR' if enforced else 'WARNING'}   {err}")
+    else:
+        print(code_msg)
+
     print("── Running Strict Manuscript QA ──")
-    if run_manuscript_qa(project_root) != 0:
+    if run_manuscript_qa(project_root, args.check_only) != 0:
         all_errors.append("validate_manuscript.py --strict reported issues")
 
     if all_errors:

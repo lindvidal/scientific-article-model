@@ -1,42 +1,38 @@
 ---
 name: markitdown-doc-converter
-description: Automatically converts rich documents (DOCX, PPTX, XLSX, HTML, or text-heavy PDFs) into structured Markdown using Microsoft MarkItDown via MCP tool or CLI before analyzing or summarizing them.
+description: "Converts DOCX, PPTX, XLSX, HTML and text-heavy PDF files into structured Markdown with Microsoft MarkItDown (MCP tool or command line). Use before analysing or summarizing a rich document."
 ---
 
-# MarkItDown Document Converter Skill
+# Document to Markdown (`markitdown-doc-converter`)
 
-## Purpose
-This skill establishes the standard workflow for ingesting complex or binary office documents (`.docx`, `.pptx`, `.xlsx`, `.html`, `.pdf`, etc.). Instead of brittle binary reads or ad-hoc parsers, use MarkItDown to convert documents into clean, structured Markdown.
+## When to Use
 
----
+- Read or summarize a `.docx`, `.pptx`, `.html`, `.xlsx` or multi-page `.pdf`.
+- Turn a binary document into Markdown for another step.
 
-## When to Use MarkItDown vs. Native `read_file`
-- **Use MarkItDown (`convert_to_markdown`) for:** `.docx`, `.pptx`, `.html`, structural `.xlsx` previews, and multi-page `.pdf` documents when you primarily need structured text, headings, or Markdown tables.
-- **Use `pandas` / `openpyxl` directly for:** `.xlsx` workbooks requiring exact floating-point cell precision, formula values, or multi-sheet numeric audits.
-- **Use native `read_file` directly for:** Page images (`.png`, `.jpg`, `.jpeg`) or visual `.pdf` pages where inspecting figure layouts, color scales, equations, charts, or diagram topology matters.
-- **Large document guardrail:** For very large `.pdf`/`.docx` conversions, save the output into `<appDataDir>\brain\<conversation-id>\scratch\` and read it in bounded line ranges instead of dumping the full document into context; delete scratch files afterward.
+## Requirements
 
----
+- The `markitdown` MCP server or the `markitdown` command.
 
-## Execution Interfaces (Priority Order)
+## Choose the right tool
 
-### 1. Primary: MCP Server (`markitdown`)
-`markitdown` is configured in `~/.gemini/config/mcp_config.json` via `markitdown-mcp`. **Always prefer this interface first**—it runs natively without hitting local terminal sandbox path blocks.
-- **Server Name:** `markitdown`
-- **Tool Name:** `convert_to_markdown`
-- **Arguments:**
-  - `uri` (string): URI pointing to the target file, e.g., `file:///D:/Projetos/documento.docx`.
-- **Invocation:** Call `call_mcp_tool(ServerName="markitdown", ToolName="convert_to_markdown", Arguments={"uri": "file:///path/to/document.pdf"})`.
+- **MarkItDown:** `.docx`, `.pptx`, `.html`, structural `.xlsx` previews and multi-page `.pdf` files when you mainly need text, headings or Markdown tables.
+- **`pandas` / `openpyxl`:** `.xlsx` workbooks that need exact cell precision, formula values or multi-sheet numeric audits.
+- **The agent's own image or PDF viewer:** images and PDF pages where figure layout, colour scales, equations, charts or diagrams matter.
 
-### 2. Fallback CLI: `markitdown.exe`
-Use only when the MCP server is unavailable. Note that on Windows the binary (`C:\Users\linde\.local\bin\markitdown.exe`) resides outside typical workspace sandboxes and may require sandbox bypass approval to execute:
-1. Write intermediate output inside your conversation scratch directory (`<appDataDir>\brain\<conversation-id>\scratch\<filename>.md`).
-2. Run conversion:
-   ```powershell
-   markitdown "<path/to/document.ext>" -o "<scratch_path/file.md>"
+## Workflow
+
+1. **Prefer the MCP tool** when the agent has a `markitdown` server: call `convert_to_markdown` with `uri` set to the file, for example `file:///C:/path/to/documento.docx`.
+2. **Otherwise use the command line:**
+   ```text
+   markitdown "<path/to/document.ext>" -o "<temp-dir>/<name>.md"
    ```
-3. Read the converted Markdown with `read_file`.
-4. Delete the intermediate scratch file afterward:
-   ```powershell
-   Remove-Item -Path "<scratch_path/file.md>" -Force -ErrorAction SilentlyContinue
-   ```
+   Without an installed `markitdown`, `uvx "markitdown[all]"` runs the same command.
+3. **Large documents:** save the output in a temporary folder outside the repository and read it in limited line ranges instead of loading the whole document.
+4. **Check the conversion:** compare headings and table row counts with the original. MarkItDown does not run OCR, so an empty result usually means a scanned PDF (use `pdf`).
+5. Delete the temporary file when finished.
+
+## Related Skills
+
+- `pdf`: PDF page operations and OCR.
+- `docx`: create or revise Word files.

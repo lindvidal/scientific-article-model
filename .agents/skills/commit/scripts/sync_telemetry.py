@@ -67,7 +67,7 @@ def main() -> int:
     print(f"Latest version : v{last_v:04d}")
     print(f"Next primary   : v{next_v:04d}")
     if has_telemetry:
-        print(f"Telemetry mode : amend into v{next_v:04d}")
+        print("Telemetry mode : available (follow .agents/rules/git_workflow.md; default: /update-documentation)")
     else:
         print("Telemetry mode : (none - scripts/github_logger.py not present)")
     print(f"Working tree   :\n{status or '  (clean)'}")

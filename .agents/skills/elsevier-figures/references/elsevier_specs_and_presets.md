@@ -145,4 +145,4 @@ def save_elsevier_figure(fig, output_stem, formats=("pdf", "tiff"), dpi=600):
 - [ ] Axis labels include explicit physical/SI units; legends never overlap data.
 - [ ] Colorblind-safe RGB palette used, with redundant linestyles/markers/hatching where applicable.
 - [ ] Exported format and DPI match artwork type (Vector PDF/EPS, Combination >= 500–600 DPI TIFF, Halftone >= 300 DPI, Raster line art >= 1000 DPI) or stricter workspace rules.
-- [ ] Rendered image inspected directly via `read_file` with zero clipping, overlap, or excessive whitespace.
+- [ ] Rendered image inspected directly in the agent's image viewer with zero clipping, overlap, or excessive whitespace.

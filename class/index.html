@@ -559,7 +559,7 @@
       </p>
       <div class="pill-row">
         <span class="pill">7 Interactive Modules</span>
-        <span class="pill">8 Bundled Skills</span>
+        <span class="pill">14 Bundled Skills</span>
         <span class="pill">Elsevier &amp; APA 7th QA</span>
         <span class="pill">Zero-Hallucination Citations</span>
       </div>
@@ -576,7 +576,7 @@
         </div>
         <div class="card card-good">
           <h5>Skill-Governed Repository (Reproducible)</h5>
-          <p><code>GEMINI.md</code> + <code>.agents/rules/</code> lock statistical hygiene, <code>scientific_literature_research</code> verifies DOIs live via Crossref, and Python QA scripts fail loudly on any mismatch.</p>
+          <p><code>GEMINI.md</code> + <code>.agents/rules/</code> lock statistical hygiene, <code>scientific-literature-research</code> verifies DOIs live via Crossref, and Python QA scripts fail loudly on any mismatch.</p>
         </div>
       </div>
 
@@ -633,7 +633,7 @@
         <div class="tree-list" id="treeList">
           <button class="tree-item active" data-key="gemini">GEMINI.md</button>
           <button class="tree-item" data-key="rules">.agents/rules/ (literature, visualization, git)</button>
-          <button class="tree-item" data-key="skills">.agents/skills/ (8 QA, methodology &amp; authoring skills)</button>
+          <button class="tree-item" data-key="skills">.agents/skills/ (14 QA, methodology &amp; authoring skills)</button>
           <button class="tree-item" data-key="sections">docs/manuscript/sections/ms_*.md</button>
           <button class="tree-item" data-key="highlighted">docs/manuscript/sections/highlighted/</button>
           <button class="tree-item" data-key="refs">docs/references/master_literature_review.txt</button>
@@ -659,17 +659,17 @@
       <div class="prompt-box">
         <div class="prompt-header">
           <span>Terminal Command &bull; Live DOI Verification</span>
-          <button class="copy-btn" data-copy="python .agents/skills/scientific_literature_research/scripts/verify_doi.py --doi 10.1016/j.jhydrol.2009.08.003">Copy</button>
+          <button class="copy-btn" data-copy="python .agents/skills/scientific-literature-research/scripts/verify_doi.py 10.1016/j.jhydrol.2009.08.003">Copy</button>
         </div>
-        <pre>python .agents/skills/scientific_literature_research/scripts/verify_doi.py --doi 10.1016/j.jhydrol.2009.08.003</pre>
+        <pre>python .agents/skills/scientific-literature-research/scripts/verify_doi.py 10.1016/j.jhydrol.2009.08.003</pre>
       </div>
 
       <div class="prompt-box">
         <div class="prompt-header">
           <span>Prompt Recipe &bull; Q1 Literature Discovery</span>
-          <button class="copy-btn" data-copy="Using scientific_literature_research, find 4 peer-reviewed Q1 journal articles (last 5 years) comparing tree ensembles against spatial baselines for sparse environmental networks. Verify every DOI via verify_doi.py, exclude technical reports/preprints, format in APA 7th, and append them to docs/references/master_literature_review.txt.">Copy</button>
+          <button class="copy-btn" data-copy="Using scientific-literature-research, find 4 peer-reviewed Q1 journal articles (last 5 years) comparing tree ensembles against spatial baselines for sparse environmental networks. Verify every DOI via verify_doi.py, exclude technical reports/preprints, format in APA 7th, and append them to docs/references/master_literature_review.txt.">Copy</button>
         </div>
-        <pre>Using scientific_literature_research, find 4 peer-reviewed Q1 journal articles (last 5 years) comparing tree ensembles against spatial baselines for sparse environmental networks. Verify every DOI via verify_doi.py, exclude technical reports/preprints, format in APA 7th, and append them to docs/references/master_literature_review.txt.</pre>
+        <pre>Using scientific-literature-research, find 4 peer-reviewed Q1 journal articles (last 5 years) comparing tree ensembles against spatial baselines for sparse environmental networks. Verify every DOI via verify_doi.py, exclude technical reports/preprints, format in APA 7th, and append them to docs/references/master_literature_review.txt.</pre>
       </div>
     </section>
 
@@ -693,9 +693,9 @@
       <div class="prompt-box">
         <div class="prompt-header">
           <span>QA Gate &bull; Run Strict Manuscript &amp; Slop Validator</span>
-          <button class="copy-btn" data-copy="python .agents/skills/manuscript_qa/scripts/validate_manuscript.py --strict&#10;python .agents/skills/q1-article/scripts/manuscript_metrics.py docs/manuscript/sections&#10;python .agents/skills/q1-article/scripts/manuscript_metrics.py --slop-check docs/manuscript/sections">Copy</button>
+          <button class="copy-btn" data-copy="python .agents/skills/manuscript-qa/scripts/validate_manuscript.py --strict&#10;python .agents/skills/q1-article/scripts/manuscript_metrics.py docs/manuscript/sections&#10;python .agents/skills/q1-article/scripts/manuscript_metrics.py --slop-check docs/manuscript/sections">Copy</button>
         </div>
-        <pre>python .agents/skills/manuscript_qa/scripts/validate_manuscript.py --strict
+        <pre>python .agents/skills/manuscript-qa/scripts/validate_manuscript.py --strict
 python .agents/skills/q1-article/scripts/manuscript_metrics.py docs/manuscript/sections
 python .agents/skills/q1-article/scripts/manuscript_metrics.py --slop-check docs/manuscript/sections</pre>
       </div>
@@ -769,9 +769,9 @@ python .agents/skills/q1-article/scripts/manuscript_metrics.py --slop-check docs
       <div class="prompt-box">
         <div class="prompt-header">
           <span>Prompt 2 &bull; Tighten a Verbose Section &amp; Sync Word Diffs</span>
-          <button class="copy-btn" data-copy="Use q1-article and manuscript_qa on docs/manuscript/sections/ms_3_Results_and_Discussion.md: cut narrative table repetition by 20%, keep every exact statistic, maintain 1-to-1 verified DOI references, update highlighted/ms_3_Results_and_Discussion_HIGHLIGHTED.md, and pass validate_manuscript.py --strict.">Copy</button>
+          <button class="copy-btn" data-copy="Use q1-article and manuscript-qa on docs/manuscript/sections/ms_3_Results_and_Discussion.md: cut narrative table repetition by 20%, keep every exact statistic, maintain 1-to-1 verified DOI references, update highlighted/ms_3_Results_and_Discussion_HIGHLIGHTED.md, and pass validate_manuscript.py --strict.">Copy</button>
         </div>
-        <pre>Use q1-article and manuscript_qa on docs/manuscript/sections/ms_3_Results_and_Discussion.md: cut narrative table repetition by 20%, keep every exact statistic, maintain 1-to-1 verified DOI references, update highlighted/ms_3_Results_and_Discussion_HIGHLIGHTED.md, and pass validate_manuscript.py --strict.</pre>
+        <pre>Use q1-article and manuscript-qa on docs/manuscript/sections/ms_3_Results_and_Discussion.md: cut narrative table repetition by 20%, keep every exact statistic, maintain 1-to-1 verified DOI references, update highlighted/ms_3_Results_and_Discussion_HIGHLIGHTED.md, and pass validate_manuscript.py --strict.</pre>
       </div>
 
       <div class="prompt-box">
@@ -849,8 +849,8 @@ python .agents/skills/q1-article/scripts/manuscript_metrics.py --slop-check docs
           desc: "Three focused markdown policies: literature.md (live DOI verification, Q1 priority, APA sorting), visualization.md (90/140/190 mm Elsevier widths, no global titles, 600 DPI RGB LZW TIFF), and git_workflow.md (sequential v0001 verbose commits + telemetry)."
         },
         skills: {
-          title: ".agents/skills/ — 8 Deterministic Skills + Python QA",
-          desc: "Bundles manuscript_qa (validate_manuscript.py), q1-article (manuscript_metrics.py --slop-check, anti_ai_slop.md, human_academic_writing.md), elsevier-figures (audit_figures.py), scientific_literature_research (verify_doi.py), scientific-methodology, scientific-dissemination, commit (sync_telemetry.py), and update-documentation (audit_docs_sync.py)."
+          title: ".agents/skills/ — 14 Skills + Python QA",
+          desc: "Bundles manuscript-qa (validate_manuscript.py), q1-article (manuscript_metrics.py --slop-check, anti_ai_slop.md, human_academic_writing.md), elsevier-figures (audit_figures.py), scientific-literature-research (verify_doi.py), scientific-methodology, scientific-dissemination, commit (sync_telemetry.py), and update-documentation (audit_docs_sync.py)."
         },
         sections: {
           title: "docs/manuscript/sections/ms_*.md — Canonical Manuscript",

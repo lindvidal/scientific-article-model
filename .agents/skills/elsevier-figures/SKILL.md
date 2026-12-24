@@ -1,14 +1,23 @@
 ---
 name: elsevier-figures
-description: >-
-  Applies official Elsevier journal figure and electronic artwork standards (exact 90/140/190 mm column widths, DPI/format rules, embedded standard fonts, RGB colorblind-safe palettes, no in-plot global titles, and visual QA) as the default pattern when creating, refactoring, or auditing scientific plots and diagrams.
+description: "Applies Elsevier electronic artwork standards (90/140/190 mm widths, DPI and format rules, embedded fonts, colorblind-safe RGB palettes, no in-plot titles, visual QA). Use when creating, refactoring or auditing scientific plots, maps and diagrams."
 ---
 
-# Elsevier Figure Patterns
+# Elsevier Figure Patterns (`elsevier-figures`)
 
-Use Elsevier's electronic artwork specifications as the baseline standard for all scientific figures, plots, maps, and diagrams, deferring to stricter project-specific rules (e.g., `.agents/rules/visualization.md`) when present.
+## When to Use
 
-For complete specification tables, reusable Matplotlib/Seaborn presets, and multi-panel layout patterns, read [elsevier_specs_and_presets.md](./references/elsevier_specs_and_presets.md).
+- Create, refactor or audit plots, maps and diagrams for a paper.
+- Check exported `.tiff`, `.pdf` or `.png` files before submission.
+
+## Requirements
+
+- Python packages: `Pillow` (`audit_figures.py`) and `pymupdf` (`pdf_font_sizes.py`).
+- Run scripts from the repository root with the project's Python (`.venv` when it exists). `<skill-dir>` is the folder that holds this `SKILL.md`.
+
+Project rules come first: when the repository has stricter figure rules (for example `.agents/rules/visualization.md`), follow them.
+
+Read [elsevier_specs_and_presets.md](./references/elsevier_specs_and_presets.md) for the full specification tables, Matplotlib and Seaborn presets, and multi-panel layouts.
 
 ## Workflow
 
@@ -41,8 +50,17 @@ Choose the format matching the artwork category (and honor stricter workspace ex
 - **Working/notebook previews:** PNG at **300 DPI** (`bbox_inches="tight"`, minimal outer whitespace).
 
 ### 5. Mandatory Technical & Visual Audit Before Finishing
+- Measure the width on the saved file: `bbox_inches="tight"` changes it.
+- Check that fixed axis limits still contain the data and that signs and labels are computed, not typed in.
+- Report what was checked and what was not.
 1. Run [audit_figures.py](./scripts/audit_figures.py) on the exported `.tiff`, `.pdf`, and `.png` files to deterministically verify pixel dimensions, column width (`90 / 140 / 190 mm`), DPI (`>= 500–600` TIFF, `>= 300` PNG), `RGB` mode, LZW compression, and absence of PDF Type 3 bitmap fonts.
-2. Always inspect the rendered figure directly (`read_file` on the exported image or rendered page) before completing the task:
+2. Run [pdf_font_sizes.py](./scripts/pdf_font_sizes.py) on the exported PDFs to measure the text sizes really written in the file: `python <skill-dir>/scripts/pdf_font_sizes.py outputs/figures/manuscript --floor 6`. Set `--floor` to the project's own minimum when it is stricter (QC-Delaunay uses `7`); add `--strict` to fail on any smaller text.
+3. Always inspect the rendered figure directly (open the exported image or rendered page in the agent's image viewer) before completing the task:
    - Confirm zero clipped labels, overlapping tick text, occluded data points, or cramped subplots.
    - Confirm text remains crisp and readable at its intended `90 / 140 / 190 mm` column width.
    - Confirm file naming (`Fig1.tiff`, `Fig1.pdf`, or repository-standard paths) and coordinate with `q1-article` for caption & alt-text synchronization.
+
+## Related Skills
+
+- `q1-article`: captions and alt text.
+- `visual-identity`: colours for slides and HTML, not for journal figures.

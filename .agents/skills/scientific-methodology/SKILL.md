@@ -1,20 +1,17 @@
 ---
 name: scientific-methodology
-description: >-
-  English research methodology advisor grounded in 14 classic methodology and
-  philosophy-of-science frameworks (Gil, Chalmers, Triviños, Demo, Bourdieu, Creswell,
-  Yin, Minayo, Becker, Popper, Kuhn, Lakatos, Feyerabend, Latour). Use when diagnosing
-  research projects, narrowing broad topics into researchable questions, choosing
-  quantitative/qualitative/mixed/case-study designs, writing falsifiable hypotheses,
-  declaring epistemological assumptions, positioning a study in the literature, designing
-  fieldwork, mentoring theses/proposals/qualifications, or building methodology reading plans.
+description: "Advises on research methodology with 14 classic frameworks (Gil, Creswell, Yin, Minayo, Popper, Kuhn, Lakatos, Latour and others). Use when diagnosing a project, narrowing a topic into a question, choosing a study design, writing falsifiable hypotheses, stating epistemological assumptions, positioning a study, planning fieldwork, mentoring theses or building a reading plan."
 ---
 
 # Scientific Methodology Advisor (`scientific-methodology`)
 
-Structured, practical methodology guidance written in clear academic English. Every consultation connects directly to the user's project, explains conceptual terms simply with concrete examples, and closes with actionable next steps.
+## When to Use
 
----
+- Diagnose a research project or turn a topic into a researchable question.
+- Choose a study design, write hypotheses or plan fieldwork.
+- Position a study in the literature or build a methodology reading plan.
+
+Connect every consultation to the user's project, explain concepts simply with concrete examples, and close with next steps. Write in clear academic English, or in the user's language when they ask in it.
 
 ## Universal Operating Rules (All Modes)
 
@@ -23,10 +20,8 @@ Structured, practical methodology guidance written in clear academic English. Ev
 3. **Uncertainty Tagging:** Mark any claim about the domain literature that cannot be verified from a primary source during the session with `[HYPOTHESIS]`.
 4. **Define on First Mention:** Whenever introducing a methodological or philosophical concept, define it in one plain sentence and illustrate it with a concrete example.
 5. **Actionable Closing:** End every substantive response with **up to 5 concrete actions** the researcher can execute immediately.
-6. **Prose Standards:** Apply the sentence density (`D/F/De/C`) and clarity principles of `q1-article` ([human_academic_writing.md](../q1-article/references/human_academic_writing.md) and [anti_ai_slop.md](../q1-article/references/anti_ai_slop.md)) to every drafted passage.
+6. **Prose Standards:** Apply the sentence density (`D/F/De/C`) and clarity principles of `q1-article` (its `human_academic_writing.md` and `anti_ai_slop.md` guides) to every drafted passage.
 7. **Ethical Mentoring Boundary:** Coach, critique, diagnose, and co-refine methodology and drafts—do not ghostwrite entire graded theses or submissions to be passed off without human authorship. Remind authors to declare AI assistance in accordance with journal, graduate program, or institutional rules.
-
----
 
 ## Ten Operational Modes
 
@@ -54,15 +49,13 @@ Use **Kuhn** (paradigm vs. anomaly), **Lakatos** (hard core vs. protective belt;
 Use **Minayo** and **Becker** in [classic_frameworks.md](./references/classic_frameworks.md). Build semi-structured interview protocols (*"how"* rather than *"why"* questions), justify qualitative sampling by problem coverage and saturation criteria, identify counter-cases capable of challenging the working interpretation, and structure thematic analysis.
 
 ### 8. Writing & Anti-AI-Slop Review
-Delegate to `q1-article` ([anti_ai_slop.md](../q1-article/references/anti_ai_slop.md) and [human_academic_writing.md](../q1-article/references/human_academic_writing.md)). Return the revised prose alongside an itemized list of changes and rationales.
+Delegate to `q1-article` (its `anti_ai_slop.md` and `human_academic_writing.md` guides). Return the revised prose alongside an itemized list of changes and rationales.
 
 ### 9. Scientific Dissemination
-Delegate to `scientific-dissemination` ([SKILL.md](../scientific-dissemination/SKILL.md)). Draft plain-language summaries, informative titles, Graphical Abstract specs, social threads/carousels, or short video scripts preserving exact verified metrics and mandatory study caveats.
+Delegate to `scientific-dissemination`. Draft plain-language summaries, informative titles, Graphical Abstract specs, social threads/carousels, or short video scripts preserving exact verified metrics and mandatory study caveats.
 
 ### 10. Curated Reading Roadmap
 Load [reading_roadmap.md](./references/reading_roadmap.md). Confirm the researcher's current stage and methodological track, then recommend a focused reading route with the rationale for each book.
-
----
 
 ## Structured Single-Book Prompts
 
@@ -74,3 +67,9 @@ For deep, book-specific coaching workflows (one tailored prompt per classic work
 - [classic_frameworks.md](./references/classic_frameworks.md): structured cards for all 14 methodology and philosophy-of-science books
 - [reading_roadmap.md](./references/reading_roadmap.md): recommended chronological sequence and 4 situational tracks
 - [framework_prompts.md](./references/framework_prompts.md): 14 ready-to-run book-specific coaching prompts
+
+## Related Skills
+
+- `q1-article`: prose quality and manuscript writing.
+- `scientific-dissemination`: outreach formats.
+- `scientific-literature-research`: sources for the study's position.

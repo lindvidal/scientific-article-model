@@ -1,54 +1,62 @@
 ---
 name: commit
-description: Execute sequential git commits (v0000 - <summary>), pre-commit QA gates, and remote repository push across any project. Invoked via /commit or when the user asks to commit and push.
+description: "Create sequential git commits (v0000 - <summary>) after the project's quality gate. Use when the user asks to commit or types /commit. Pushes only when the user explicitly asks to push."
 ---
 
-# Commit & Telemetry Workflow (`/commit`)
+# Commit (`/commit`)
 
-> **Global adaptive skill (`~/.gemini/config/skills/commit/`).** Honors project-specific Git & Telemetry rules (such as `.agents/rules/git_workflow.md` when present). Follow Windows PowerShell syntax (`;` chaining, not `&&`) and prefer `.venv\Scripts\python.exe` when `.venv` exists in the repository.
+## When to Use
 
----
+- The user invokes `/commit` or asks to commit.
+- You need the next `v0000` version number of a repository.
 
-## Phase 1: Context Inspection, Version Calculation & Pre-Commit QA Gate
+## Requirements
 
-1. **Inspect Dirty Working Tree:**
-   - Run `git status --short` and `git diff --stat`.
-   - Confirm only intended files will be staged; **never** run `git add -A` when unrelated dirty files exist.
-2. **Pre-Commit Manuscript QA Gate (Conditional):**
-   - If the active project has modified or untracked files under `docs/manuscript/` and a local manuscript validator (e.g., `.agents/skills/brainmli_manuscript_qa/scripts/validate_manuscript.py`), run it with `--strict` before staging:
-     ```powershell
-     .venv\Scripts\python.exe .agents/skills/brainmli_manuscript_qa/scripts/validate_manuscript.py --strict
-     ```
-   - Fix any reported citation, numbering, figure link, or Word diff parity errors before proceeding.
-3. **Determine Sequential Version (`v{N:04d}`):**
-   - Run the global helper script from the repository root to inspect the latest `v0000` tag, telemetry mode, and pending files without mutating anything:
-     ```powershell
-     .venv\Scripts\python.exe "C:\Users\linde\.gemini\config\skills\commit\scripts\sync_telemetry.py" --dry-run
-     ```
-   - Always zero-pad `N` to 4 digits (`v0756`, `v0004`, not `v756`).
+- `git`. The helper uses only the Python standard library.
+- `<skill-dir>` is the folder that holds this `SKILL.md`.
 
----
+Read `.agents/rules/git_workflow.md` first when it exists. It defines the gate and branch conventions and prevails over this skill. Run every command from the repository root. On Windows PowerShell, chain with `;`, not `&&`.
 
-## Phase 2: Primary Commit (`v{N:04d}`)
+## 1. Inspect
 
-1. **Format:**
-   - Header: `v{N:04d} - <concise imperative summary in English>`
-   - Body: verbose bullet points explaining *what* changed and *why* (verification, edge cases, schema/citation checks).
-   - Mandatory trailer:
-     ```text
-     Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
-     ```
-2. **Stage Selectively, Commit & Fold Telemetry:**
-   - Note for Windows sandbox agents: try `git add <paths>; git commit ...` in Standard Sandbox Mode first; if `.git/index.lock: Permission denied` blocks execution, retry with `BypassSandbox: true` and an identical `toolSummary`.
-   - If the repository uses `scripts/github_logger.py`, run `sync_telemetry.py` right after the primary commit, stage `docs/telemetry/log_github_lastrun.csv` and `docs/telemetry/log_github_lastrun.docx`, and run `git commit --amend --no-edit` so telemetry is included in `v{N:04d}` without creating a second commit.
-
----
-
-## Phase 3: Verification & Remote Push
-
-1. Push commits immediately and verify clean status on the edited files:
+1. Run `git status --short` and `git diff --stat`.
+2. Identify the files that belong to this change. Never run `git add -A` when unrelated or untracked files exist; leave those out and mention them.
+3. Get the next version (read-only), with `.venv\Scripts\python.exe` when `.venv` exists:
    ```powershell
-   git push origin main; git status --short
+   python <skill-dir>/scripts/sync_telemetry.py --dry-run
    ```
-   *(On Windows sandboxed shells, `git push` may require `BypassSandbox: true` due to Schannel / network isolation.)*
-2. **Context Window Hygiene (`/compact` Recommendation):** Because `/compact` is a user-invoked chat UI slash command that the agent cannot execute directly, conclude every `/commit` completion summary by reminding the user to run `/compact` to compact the conversation context before starting the next task.
+   Zero-pad to 4 digits (`v0063`, not `v63`).
+
+## 2. Quality gate
+
+1. If anything under `.agents/skills/` changed and `scripts/sync_skills.py` exists, run it and stage `.claude/skills` too.
+2. Run the gate defined in `git_workflow.md`. Without one, run what the project has: the checks in its CI workflow, its tests and linter, and the `manuscript-qa` validator when manuscript files changed.
+3. Say which checks ran. Skip code checks when the commit touches only documentation or skills, and say so in the commit body.
+4. If a check fails, fix it when the cause is in this change. Otherwise stop and report it; do not commit over a failure unless the user agrees.
+
+## 3. Commit
+
+1. Stage the intended files by path: `git add <paths>`.
+2. Write the message in English:
+   - Header: `v{N:04d} - <concise imperative summary>`
+   - Body: bullets on what changed, why, and which checks ran.
+   - Trailer: a `Co-Authored-By:` line for the agent and model that did the work. Never credit a different assistant.
+3. Telemetry: `/update-documentation` refreshes the git log export. Do it with the commit only when the project rule asks, and never amend a pushed commit.
+4. Confirm with `git log -1 --stat` and `git status --short`.
+
+If a sandbox blocks `.git/index.lock` or the push, request the permission your tool offers and repeat the same command. Do not delete the lock while another git process runs.
+
+## 4. Push (only on explicit request)
+
+A request to commit is not a request to push. When the user asks to push, push the current branch:
+
+```powershell
+git push origin HEAD
+```
+
+Never force-push without explicit approval. Otherwise, finish by stating how many commits are ahead of the remote.
+
+## Related Skills
+
+- `manuscript-qa`: manuscript check before the commit.
+- `update-documentation`: documentation and telemetry refresh.
