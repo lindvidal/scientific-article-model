@@ -636,7 +636,7 @@
           <button class="tree-item" data-key="skills">.agents/skills/ (14 QA, methodology &amp; authoring skills)</button>
           <button class="tree-item" data-key="sections">docs/manuscript/sections/ms_*.md</button>
           <button class="tree-item" data-key="highlighted">docs/manuscript/sections/highlighted/</button>
-          <button class="tree-item" data-key="refs">docs/references/master_literature_review.txt</button>
+          <button class="tree-item" data-key="refs">docs/references/references.txt</button>
           <button class="tree-item" data-key="src">src/project_pkg/ &amp; notebooks/</button>
         </div>
         <div class="tree-detail" id="treeDetail">
@@ -667,9 +667,9 @@
       <div class="prompt-box">
         <div class="prompt-header">
           <span>Prompt Recipe &bull; Q1 Literature Discovery</span>
-          <button class="copy-btn" data-copy="Using scientific-literature-research, find 4 peer-reviewed Q1 journal articles (last 5 years) comparing tree ensembles against spatial baselines for sparse environmental networks. Verify every DOI via verify_doi.py, exclude technical reports/preprints, format in APA 7th, and append them to docs/references/master_literature_review.txt.">Copy</button>
+          <button class="copy-btn" data-copy="Using scientific-literature-research, find 4 peer-reviewed Q1 journal articles (last 5 years) comparing tree ensembles against spatial baselines for sparse environmental networks. Verify every DOI via verify_doi.py, exclude technical reports/preprints, format in APA 7th, and append them to docs/references/references.txt.">Copy</button>
         </div>
-        <pre>Using scientific-literature-research, find 4 peer-reviewed Q1 journal articles (last 5 years) comparing tree ensembles against spatial baselines for sparse environmental networks. Verify every DOI via verify_doi.py, exclude technical reports/preprints, format in APA 7th, and append them to docs/references/master_literature_review.txt.</pre>
+        <pre>Using scientific-literature-research, find 4 peer-reviewed Q1 journal articles (last 5 years) comparing tree ensembles against spatial baselines for sparse environmental networks. Verify every DOI via verify_doi.py, exclude technical reports/preprints, format in APA 7th, and append them to docs/references/references.txt.</pre>
       </div>
     </section>
 
@@ -861,7 +861,7 @@ python .agents/skills/q1-article/scripts/manuscript_metrics.py --slop-check docs
           desc: "Human-friendly Word revision guides showing red strikethrough deletions (<del>) and yellow highlight insertions (<mark>). Stripping <del> must match canonical ms_*.md character-for-character."
         },
         refs: {
-          title: "docs/references/master_literature_review.txt",
+          title: "docs/references/references.txt",
           desc: "Single source of truth for verified Q1 peer-reviewed references with authenticated Crossref/OpenAlex DOIs formatted in APA 7th."
         },
         src: {

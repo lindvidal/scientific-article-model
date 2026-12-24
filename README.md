@@ -42,7 +42,7 @@ Scientific-Article-Model/
 │   │   ├── baseline/                      # Frozen Word/PDF baseline exports
 │   │   └── sections/                      # Canonical ms_*.md + highlighted/*_HIGHLIGHTED.md
 │   ├── planning/                          # methodological_guide.md
-│   ├── references/                        # master_literature_review.txt
+│   ├── references/                        # references.txt
 │   ├── summary/                           # Per-notebook human-readable summaries
 │   └── telemetry/                         # Compiled notebooks & git telemetry logs
 ├── notebooks/                             # Phase 0-4 Jupyter notebooks

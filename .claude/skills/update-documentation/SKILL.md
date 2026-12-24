@@ -55,7 +55,7 @@ Inspect `git status --short` and the recent `git diff` across `src/`, `scripts/`
 ### 4. Synchronize manuscript, figures and literature (when present)
 
 When a manuscript section, reference or publication figure changed:
-1. **Literature catalogue (`scientific-literature-research`):** verify that every cited reference with a DOI is in APA style and synced in `docs/references/master_literature_review.txt`.
+1. **Literature catalogue (`scientific-literature-research`):** verify that every cited reference with a DOI is in APA style and synced in the literature catalogue (`docs/references/references.md` or `.txt`; if both exist, use the one named in the project's literature rule).
 2. **Word red/yellow guides (`manuscript-qa`):** when `docs/manuscript/sections/highlighted/*_HIGHLIGHTED.md` exists, update the matching guide.
 3. **Word budgets (`q1-article`):** after substantial edits, run `python <q1-article-dir>/scripts/manuscript_metrics.py docs/manuscript/sections` (or its `clean/` subfolder).
 4. **Figure specifications (`elsevier-figures`):** after adding or regenerating figures, run `python <elsevier-figures-dir>/scripts/audit_figures.py outputs/figures/manuscript`.

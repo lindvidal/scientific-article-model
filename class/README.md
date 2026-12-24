@@ -94,7 +94,7 @@ Human-friendly Microsoft Word edit guides showing red strikethrough deletions (`
 </details>
 
 <details>
-<summary><strong>6. <code>docs/references/master_literature_review.txt</code> — Verified Literature Registry</strong></summary>
+<summary><strong>6. <code>docs/references/references.txt</code> — Verified Literature Registry</strong></summary>
 
 Single source of truth for Q1 peer-reviewed references with authenticated Crossref/OpenAlex DOIs formatted in APA 7th style.
 
@@ -125,7 +125,7 @@ python .agents/skills/scientific-literature-research/scripts/verify_doi.py 10.10
 **Copyable Prompt Recipe — Q1 Literature Discovery:**
 
 ```text
-Using scientific-literature-research, find 4 peer-reviewed Q1 journal articles (last 5 years) comparing tree ensembles against spatial baselines for sparse environmental networks. Verify every DOI via verify_doi.py, exclude technical reports and preprints, format in APA 7th, and append them to docs/references/master_literature_review.txt.
+Using scientific-literature-research, find 4 peer-reviewed Q1 journal articles (last 5 years) comparing tree ensembles against spatial baselines for sparse environmental networks. Verify every DOI via verify_doi.py, exclude technical reports and preprints, format in APA 7th, and append them to docs/references/references.txt.
 ```
 
 ---
