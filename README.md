@@ -35,7 +35,7 @@ Scientific-Article-Model/
 ├── .agents/
 │   ├── AGENTS.md                          # Notebook bootstrap & agent standard
 │   ├── rules/                             # literature.md, visualization.md, git_workflow.md
-│   └── skills/                            # 14 shared skills: commit, manuscript-qa, q1-article,
+│   └── skills/                            # Shared skills: commit, manuscript-qa, q1-article,
 │                                          # elsevier-figures, scientific-literature-research, ...
 ├── docs/
 │   ├── manuscript/
