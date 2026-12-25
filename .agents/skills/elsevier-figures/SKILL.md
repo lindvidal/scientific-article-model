@@ -19,6 +19,8 @@ Project rules come first: when the repository has stricter figure rules (for exa
 
 Read [elsevier_specs_and_presets.md](./references/elsevier_specs_and_presets.md) for the full specification tables, Matplotlib and Seaborn presets, and multi-panel layouts.
 
+Read [map_figures.md](./references/map_figures.md) for any map: panel layout, insets, scale bar, north arrow, region colours and legend.
+
 Read [typography_and_regeneration.md](./references/typography_and_regeneration.md) when text is too small, when several figures must be regenerated, or to check a plotted value.
 
 ## Workflow
@@ -36,7 +38,7 @@ Design figures at their target publication dimensions rather than scaling oversi
 - **Line weights & markers:** Keep data lines and axes **>= 0.5–0.75 pt** (avoid hairlines `< 0.25 pt`); size markers (`3–5 pt`) to remain distinct after printing.
 - **No global in-plot titles or embedded captions:** Never use `plt.suptitle()`, single-panel `ax.set_title()`, or figure captions inside the artwork file. Place titles and context in the manuscript caption via `q1-article`.
 - **Multi-panel labels:** Use compact, consistent lowercase panel identifiers `(a)`, `(b)`, `(c)` (or canonical model names when comparing models in grids), aligned cleanly across panels.
-- **Axes & legends:** Label every axis with explicit physical/SI units (e.g., `Precipitation (mm)`). Never let legends overlap data—place them outside the axes or in verified empty space.
+- **Axes & legends:** Label every axis with explicit physical/SI units in square brackets (`Precipitation [mm]`), so that units are not confused with panel tags or counts in parentheses. Write degrees as a word (`Latitude [degrees]`), not as a symbol. Use the same form in every figure of the paper. Never let legends overlap data—place them outside the axes or in verified empty space.
 
 ### 3. Select Colorblind-Safe RGB Palettes
 - Export in **RGB** color space (Elsevier's online standard) while avoiding hyper-saturated neon hues that shift badly during print CMYK conversion.
@@ -62,6 +64,7 @@ Choose the format matching the artwork category (and honor stricter workspace ex
 2. Run [pdf_font_sizes.py](./scripts/pdf_font_sizes.py) on the exported PDFs to measure the text sizes really written in the file: `python <skill-dir>/scripts/pdf_font_sizes.py outputs/figures/manuscript --floor 6`. Set `--floor` to the project's own minimum when it is stricter; add `--strict` to fail on any smaller text.
 3. Always inspect the rendered figure directly (open the exported image or rendered page in the agent's image viewer) before completing the task:
    - Confirm zero clipped labels, overlapping tick text, occluded data points, or cramped subplots.
+   - For maps, go through the checklist in `map_figures.md`.
    - Confirm text remains crisp and readable at its intended `90 / 140 / 190 mm` column width.
    - Confirm file naming (`Fig1.tiff`, `Fig1.pdf`, or repository-standard paths) and coordinate with `q1-article` for caption & alt-text synchronization.
 

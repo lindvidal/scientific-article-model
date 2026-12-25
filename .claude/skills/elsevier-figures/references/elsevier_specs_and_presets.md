@@ -138,7 +138,7 @@ def save_elsevier_figure(fig, output_stem, formats=("pdf", "tiff"), dpi=600):
 
 - **Consistent panel geometry:** Prefer `plt.subplots(..., constrained_layout=True)` over manual magic numbers; align shared x/y axes (`sharex=True`, `sharey=True`) and hide redundant inner tick labels.
 - **External legends:** For multi-series plots, place legends above or right of the axes (`bbox_to_anchor=(0.5, 1.02)`, `loc="lower center"`, `ncol=...`, `frameon=False`) so zero data points are covered.
-- **Shared colorbars:** Use a single shared colorbar across multi-panel maps or heatmaps (`fig.colorbar(..., ax=axes, shrink=0.85, pad=0.02)`) with explicit units in its label.
+- **Shared colorbars:** Use a single shared colorbar across multi-panel maps or heatmaps (`fig.colorbar(..., ax=axes, shrink=0.85, pad=0.02)`) with units in square brackets in its label.
 - **File organization:** Save one figure per file (`Fig1.pdf`, `Fig1.tiff`, etc., or workspace naming convention) without embedded figure titles or captions inside the canvas.
 
 ---
@@ -149,7 +149,7 @@ def save_elsevier_figure(fig, output_stem, formats=("pdf", "tiff"), dpi=600):
 - [ ] No global `plt.suptitle()`, single-panel `ax.set_title()`, or embedded caption text inside the graphic.
 - [ ] Font family is standard (`Arial`/`Helvetica` or `Times New Roman`) and embedded (`pdf.fonttype = 42` / `ps.fonttype = 42`).
 - [ ] All text is `>= 7 pt` (subscripts `>= 6 pt`) and line weights `>= 0.5 pt` at final print dimensions.
-- [ ] Axis labels include explicit physical/SI units; legends never overlap data.
+- [ ] Axis labels include explicit physical/SI units in square brackets (`[mm]`, `[degrees]`); legends never overlap data.
 - [ ] Colorblind-safe RGB palette used, with redundant linestyles/markers/hatching where applicable.
 - [ ] Exported format and DPI match artwork type (Vector PDF/EPS, Combination >= 500–600 DPI TIFF, Halftone >= 300 DPI, Raster line art >= 1000 DPI) or stricter workspace rules.
 - [ ] Rendered image inspected directly in the agent's image viewer with zero clipping, overlap, or excessive whitespace.
