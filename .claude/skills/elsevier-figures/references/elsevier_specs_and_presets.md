@@ -41,18 +41,25 @@ ELSEVIER_WIDTHS_MM = {
     "double": 190.0,
 }
 
-# Okabe-Ito colorblind-safe categorical palette
-OKABE_ITO_PALETTE = [
+# Observed data: reserved, never used for a model
+OBSERVED_COLOR = "#000000"
+
+# Colour-blind friendly palette for models/methods, in order (1-6 are Okabe-Ito)
+MODEL_PALETTE = [
     "#0072B2",  # blue
     "#E69F00",  # orange
     "#009E73",  # bluish green
     "#D55E00",  # vermillion
     "#CC79A7",  # reddish purple
     "#56B4E9",  # sky blue
-    "#F0E442",  # yellow
-    "#000000",  # black
-    "#7F7F7F",  # neutral grey
+    "#332288",  # indigo
+    "#882255",  # wine
+    "#661100",  # dark brown
+    "#6F4E37",  # coffee
 ]
+
+RAIN_CMAP = "YlGnBu"     # precipitation amounts
+ANOMALY_CMAP = "BrBG"    # precipitation anomaly/bias, centred on zero
 
 
 def figsize_mm(width="single", height_mm=None, aspect=0.75):
@@ -83,7 +90,7 @@ def apply_elsevier_style(font_family="sans-serif", base_pt=8.5, preview_dpi=300)
         "lines.markersize": 4.0,
         "axes.spines.top": False,
         "axes.spines.right": False,
-        "axes.prop_cycle": plt.cycler(color=OKABE_ITO_PALETTE),
+        "axes.prop_cycle": plt.cycler(color=MODEL_PALETTE),
         "figure.dpi": preview_dpi,
         "savefig.dpi": 600,
         "savefig.bbox": "tight",

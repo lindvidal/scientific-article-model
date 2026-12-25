@@ -27,6 +27,7 @@ Follow project rules when present (for example `.agents/rules/literature.md`).
    python <skill-dir>/scripts/verify_doi.py --query "title or authors"
    ```
    A DOI that resolves proves that the paper exists, not that it supports the sentence: check the abstract or full text too.
+   A DOI missing from Crossref can belong to another agency: `https://doi.org/ra/<prefix>` names it. Japanese journals (J-STAGE, for example prefix `10.57466`) use JaLC: `https://api.japanlinkcenter.org/dois/<doi>`.
 3. **Quality Filter (Q1 First; Peer-Reviewed Journal Articles Only):**
    - Strictly prioritize **Q1 peer-reviewed journal articles** (e.g., *Journal of Hydrology*, *Water Resources Research*, *International Journal of Climatology*, *Atmospheric Research*, *Journal of Hydrometeorology*, *Nature* / *Scientific Data*).
    - Cite **Q2** journals only when no suitable Q1 paper exists; exclude technical reports (e.g., OSTI/DTIC), workshop summaries, theses, and non-peer-reviewed grey literature unless mandatory official standards/agencies (e.g., WMO, IBGE) or explicit user instructions require them.

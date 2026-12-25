@@ -21,6 +21,7 @@ description: "Authors, revises, condenses and audits Q1 scientific manuscripts, 
 - **IMRaD rhetorical tone & section requirements:** [section_styles.md](./references/section_styles.md)
 - **Anti-AI-slop & sentence density audit:** [anti_ai_slop.md](./references/anti_ai_slop.md) (`D/F/De/C` density test, LLM-tell catalog, 7-step audit, and AI disclosure ethics)
 - **Human academic writing craft & honest limitations:** [human_academic_writing.md](./references/human_academic_writing.md) (topic-sentence reverse outline, claim-strength calibration table, 3-part limitations)
+- **Claims, numbers and notation:** [claims_and_numbers.md](./references/claims_and_numbers.md) (gain with its cost, non-significant is not equivalent, source of each number); read it before closing an abstract, highlights or conclusions
 - **Surgical condensation workflow:** [condensation_protocol.md](./references/condensation_protocol.md)
 - **Figure caption templates & redundancy pruning:** [caption_patterns.md](./references/caption_patterns.md)
 - **Executable word-count & QA helper:** [manuscript_metrics.py](./scripts/manuscript_metrics.py) (`python <skill-dir>/scripts/manuscript_metrics.py docs/manuscript/sections`; separates pure prose from Markdown tables, equations, captions, and reference blocks; checks caption/abstract/highlight limits; supports optional `--slop-check` advisory prose diagnostics)

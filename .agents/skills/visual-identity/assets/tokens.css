@@ -22,6 +22,33 @@
   --text-muted: #475569;
   --border-subtle: #E2E8F0;
 
+  /* Data palettes (charts and maps) */
+  --data-observed: #000000;
+  --data-model-1: #0072B2;
+  --data-model-2: #E69F00;
+  --data-model-3: #009E73;
+  --data-model-4: #D55E00;
+  --data-model-5: #CC79A7;
+  --data-model-6: #56B4E9;
+  --data-model-7: #332288;
+  --data-model-8: #882255;
+  --data-model-9: #661100;
+  --data-model-10: #6F4E37;
+  --data-rain-1: #FFFFCC;
+  --data-rain-2: #C7E9B4;
+  --data-rain-3: #7FCDBB;
+  --data-rain-4: #41B6C4;
+  --data-rain-5: #1D91C0;
+  --data-rain-6: #225EA8;
+  --data-rain-7: #0C2C84;
+  --data-anomaly-1: #8C510A;
+  --data-anomaly-2: #D8B365;
+  --data-anomaly-3: #F6E8C3;
+  --data-anomaly-4: #F5F5F5;
+  --data-anomaly-5: #C7EAE5;
+  --data-anomaly-6: #5AB4AC;
+  --data-anomaly-7: #01665E;
+
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
@@ -41,6 +68,9 @@
   --text-primary: #F1F5F9;
   --text-muted: #94A3B8;
   --border-subtle: #334155;
+
+  /* Models 7-10 are too dark here: use 1-6 only */
+  --data-observed: #F8FAFC;
 }
 
 body {

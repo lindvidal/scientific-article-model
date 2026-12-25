@@ -31,6 +31,8 @@ The validator reads `docs/manuscript/sections/clean/` or, without it, `docs/manu
 6. **Highlighted guides:** stripping deletions and styling gives `ms_*.md` exactly. See [word_diff_standard.md](./references/word_diff_standard.md).
 7. **References:** every section ends with `---` and its verified reference list, 1-to-1 with the text.
 
+Before changing a symbol, term or number in many places, read [bulk_edits.md](./references/bulk_edits.md).
+
 Never invent metrics, DOIs or impact factors.
 
 Pair with `q1-article`, `elsevier-figures`, `peer-review` and `docx`.

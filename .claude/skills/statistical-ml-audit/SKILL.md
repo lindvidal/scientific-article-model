@@ -52,6 +52,7 @@ Read `.agents/rules/statistics.md` first when it exists: it lists known problems
 The output of an audit is a verified numeric sheet: every number comes from a file or a project function run in the current session, never from memory. No $p$, effect size or interval goes into the manuscript before the sheet is closed.
 
 - Read [station_level_audit.md](./references/station_level_audit.md) to audit an existing model comparison: test unit, bootstrap, equivalence (TOST), stale cached tables, baseline fairness and quantile-mapping checks.
+- Read [tables_and_provenance.md](./references/tables_and_provenance.md) to create or check a result table: missing values, denominators, samples and generators.
 
 ## Related Skills
 

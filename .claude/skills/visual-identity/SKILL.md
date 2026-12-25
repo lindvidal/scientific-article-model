@@ -1,6 +1,6 @@
 ---
 name: visual-identity
-description: "Defines the colour palette, typography (Geist, Fraunces, Geist Mono) and light and dark design tokens for HTML documentation and PowerPoint decks. Use when generating HTML pages, dashboards or .pptx presentations."
+description: "Defines the colour palette, data-chart palettes, typography (Geist, Fraunces, Geist Mono) and light and dark design tokens for HTML documentation and PowerPoint decks. Use when generating HTML pages, dashboards or .pptx presentations."
 ---
 
 # Visual Identity and Design System (`visual-identity`)
@@ -46,6 +46,23 @@ description: "Defines the colour palette, typography (Geist, Fraunces, Geist Mon
 | **Text Muted** | `--text-muted` | `#94A3B8` | `148, 163, 184` | Captions, metadata |
 | **Border** | `--border-subtle` | `#334155` | `51, 65, 85` | Dividers, card borders |
 
+### Data Palettes (charts, maps and figures)
+
+| Use | Palette | Rule |
+| :--- | :--- | :--- |
+| **Precipitation amount** | `YlGnBu` | Light to dark: darker means more rain |
+| **Precipitation anomaly or bias** | `BrBG` | Centred on zero: brown below, teal above. Both sides turn into similar greys in print, so also label the sign or use hatching |
+| **Models, methods, regions** | 10 colours below | Use in this order |
+| **Observed data** | `#000000` | Reserved; never a model colour |
+| **Observed against one estimate** | `#000000` and `#D55E00` | |
+
+Model colours, in order: `#0072B2`, `#E69F00`, `#009E73`, `#D55E00`, `#CC79A7`, `#56B4E9`, `#332288`, `#882255`, `#661100`, `#6F4E37`.
+
+- The first six are Okabe–Ito. Colours 9 and 10 look alike, so use them only when needed.
+- With more than six series, add markers or line styles. With more than ten, colour only the best ones and draw the rest in grey.
+- These colours were chosen for light backgrounds. On dark backgrounds use only colours 1–6 and draw observed data in `#F8FAFC`.
+- Do not use rainbow maps such as `jet`.
+
 ## 3. Typography
 
 | Role | Web / HTML Font | PPTX Primary | PPTX Fallback | Usage |
@@ -66,4 +83,4 @@ description: "Defines the colour palette, typography (Geist, Fraunces, Geist Mon
 ## Related Skills
 
 - `scientific-dissemination`: content for outreach pages and slides.
-- `elsevier-figures`: journal figures follow Elsevier rules, not this palette.
+- `elsevier-figures`: size, fonts and export of journal figures. The identity colours above are not used there; the data palettes are the same in both skills.

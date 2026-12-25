@@ -12,7 +12,7 @@ description: "Audits and synchronizes repository documentation (README.md, GEMIN
 
 ## Requirements
 
-- Python standard library. The figure audit also needs `Pillow`.
+- Python standard library. The figure audit also needs `Pillow`, and `run_notebooks.py` needs `nbformat`, `nbclient` and `ipykernel`.
 - Run scripts from the repository root with the project's Python (`.venv` when it exists). `<skill-dir>` is the folder that holds this `SKILL.md`.
 
 ## Workflow
@@ -37,6 +37,8 @@ The script inspects the active repository and runs each check that applies:
 Use `--check-only` to report problems without writing anything (no notebook compilation, no `.docx` rebuild).
 
 When `scripts/github_logger.py` exists, also refresh the git log export (`docs/telemetry/log_github_lastrun.csv` and `.docx`) with `python scripts/github_logger.py`. The export lists commits that already exist, so the commit that saves it appears only in the next export. Do not amend a commit to include its own log entry: amending changes the hash that was just logged.
+
+To run the notebooks again as a check, read [notebook_runs.md](./references/notebook_runs.md) first; it uses [run_notebooks.py](./scripts/run_notebooks.py).
 
 ### 2. Synchronize dependencies
 

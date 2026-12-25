@@ -19,6 +19,8 @@ Project rules come first: when the repository has stricter figure rules (for exa
 
 Read [elsevier_specs_and_presets.md](./references/elsevier_specs_and_presets.md) for the full specification tables, Matplotlib and Seaborn presets, and multi-panel layouts.
 
+Read [typography_and_regeneration.md](./references/typography_and_regeneration.md) when text is too small, when several figures must be regenerated, or to check a plotted value.
+
 ## Workflow
 
 ### 1. Size to Final Print Column Width
@@ -38,7 +40,10 @@ Design figures at their target publication dimensions rather than scaling oversi
 
 ### 3. Select Colorblind-Safe RGB Palettes
 - Export in **RGB** color space (Elsevier's online standard) while avoiding hyper-saturated neon hues that shift badly during print CMYK conversion.
-- Default to **Okabe–Ito** for categorical series, perceptually uniform colormaps (`viridis`, `cividis`, `plasma`) for sequential values, and zero-centered diverging colormaps (`coolwarm`, `RdBu_r`) for bias/anomalies.
+- **Models and methods:** use `MODEL_PALETTE` from the preset, in order (six Okabe–Ito colours, then four dark ones). Black is reserved for observed data.
+- **Precipitation:** `YlGnBu` for amounts; `BrBG` centred on zero for anomalies and bias (brown below, teal above).
+- **Other variables:** perceptually uniform colormaps (`viridis`, `cividis`, `plasma`) for sequential values and zero-centred diverging colormaps (`coolwarm`, `RdBu_r`) for bias/anomalies.
+- With more than six series, add markers or line styles; with more than ten, colour only the best ones and draw the rest in grey.
 - Pair color differences with redundant encoding (marker shapes, line styles, or hatching) so plots remain interpretable in grayscale print.
 
 ### 4. Export at Required Resolution and Format
@@ -53,8 +58,8 @@ Choose the format matching the artwork category (and honor stricter workspace ex
 - Measure the width on the saved file: `bbox_inches="tight"` changes it.
 - Check that fixed axis limits still contain the data and that signs and labels are computed, not typed in.
 - Report what was checked and what was not.
-1. Run [audit_figures.py](./scripts/audit_figures.py) on the exported `.tiff`, `.pdf`, and `.png` files to deterministically verify pixel dimensions, column width (`90 / 140 / 190 mm`), DPI (`>= 500–600` TIFF, `>= 300` PNG), `RGB` mode, LZW compression, and absence of PDF Type 3 bitmap fonts.
-2. Run [pdf_font_sizes.py](./scripts/pdf_font_sizes.py) on the exported PDFs to measure the text sizes really written in the file: `python <skill-dir>/scripts/pdf_font_sizes.py outputs/figures/manuscript --floor 6`. Set `--floor` to the project's own minimum when it is stricter (QC-Delaunay uses `7`); add `--strict` to fail on any smaller text.
+1. Run [audit_figures.py](./scripts/audit_figures.py) on the exported `.tiff`, `.pdf`, and `.png` files to deterministically verify pixel dimensions, column width (`90 / 140 / 190 mm`), DPI (`>= 500–600` TIFF, `>= 300` PNG), `RGB` mode, LZW compression, and absence of PDF Type 3 bitmap fonts. A clean result does not cover text size, palette, titles or old exports.
+2. Run [pdf_font_sizes.py](./scripts/pdf_font_sizes.py) on the exported PDFs to measure the text sizes really written in the file: `python <skill-dir>/scripts/pdf_font_sizes.py outputs/figures/manuscript --floor 6`. Set `--floor` to the project's own minimum when it is stricter; add `--strict` to fail on any smaller text.
 3. Always inspect the rendered figure directly (open the exported image or rendered page in the agent's image viewer) before completing the task:
    - Confirm zero clipped labels, overlapping tick text, occluded data points, or cramped subplots.
    - Confirm text remains crisp and readable at its intended `90 / 140 / 190 mm` column width.
@@ -63,4 +68,4 @@ Choose the format matching the artwork category (and honor stricter workspace ex
 ## Related Skills
 
 - `q1-article`: captions and alt text.
-- `visual-identity`: colours for slides and HTML, not for journal figures.
+- `visual-identity`: identity colours for slides and HTML, not for journal figures; its data palettes match step 3.

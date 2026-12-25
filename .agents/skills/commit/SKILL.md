@@ -1,6 +1,8 @@
 ---
 name: commit
-description: "Create sequential git commits (v0000 - <summary>) after the project's quality gate. Use when the user asks to commit or types /commit. Pushes only when the user explicitly asks to push."
+description: Create sequential git commits (v0000 - <summary>) after the
+  project's quality gate, then push the current branch to origin right away. Use
+  when the user asks to commit or types /commit.
 ---
 
 # Commit (`/commit`)
@@ -46,15 +48,13 @@ Read `.agents/rules/git_workflow.md` first when it exists. It defines the gate a
 
 If a sandbox blocks `.git/index.lock` or the push, request the permission your tool offers and repeat the same command. Do not delete the lock while another git process runs.
 
-## 4. Push (only on explicit request)
+## 4. Push (after every commit)
 
-A request to commit is not a request to push. When the user asks to push, push the current branch:
-
-```powershell
-git push origin HEAD
-```
-
-Never force-push without explicit approval. Otherwise, finish by stating how many commits are ahead of the remote.
+1. Push right after each successful commit, without asking the user again. A commit is not finished until it reaches the remote, so a request to commit already includes the push.
+2. Run `git push origin HEAD` for the current branch, then `git status -sb` to confirm the branch is no longer ahead of its remote.
+3. If the push fails, report the exact error and stop. Do not force-push, reset, or rewrite the commit to get past the failure; the remote may hold work you have not seen.
+4. Never force-push without explicit approval from the user in the current conversation.
+5. When the project has a remote CI workflow, check the run for the new commit with `gh run list --commit <sha>` and report its result.
 
 ## Related Skills
 
